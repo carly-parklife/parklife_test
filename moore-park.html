@@ -1,0 +1,294 @@
+<!--
+  DPARD 150 Individual Park Page — Moore Park
+  Generated from the DPARD 150 Individual Park Page template using copy supplied
+  directly for this park. Before publishing, replace the placeholder asset URLs
+  (search for "REPLACE-WITH"):
+    1. The main featured photo at the top of the page.
+    2. The three historical images in the sidebar.
+    3. The "View Park Page" link to the dallasparks.org facility detail page.
+  Body copy, address, and phone number are already populated. The CSS and JS are
+  unchanged from the template.
+-->
+
+<div class="dp150-park" id="dp150-park">
+  <style>
+    #dp150-park { max-width: 1200px; margin: 0 auto; box-sizing: border-box; }
+    #dp150-park *, #dp150-park *::before, #dp150-park *::after { box-sizing: inherit; }
+
+    #dp150-park .dp150-park-layout {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      grid-template-areas: "body sidebar";
+      gap: 40px;
+      align-items: start;
+    }
+    #dp150-park .dp150-park-body { grid-area: body; }
+    #dp150-park .dp150-park-sidebar { grid-area: sidebar; }
+    @media (max-width: 900px) {
+      #dp150-park .dp150-park-layout { grid-template-columns: 1fr; grid-template-areas: "body" "sidebar"; }
+    }
+
+    #dp150-park .dp150-park-body h2 {
+      margin: 28px 0 12px;
+      font-family: 'Open Sans';
+      font-style: normal;
+      font-weight: 700;
+      color: #2B8247;
+      font-size: 1.3em;
+    }
+    #dp150-park .dp150-park-body h2:first-child { margin-top: 0; }
+    #dp150-park .dp150-park-body p {
+      margin: 0 0 16px;
+      line-height: 1.6;
+    }
+
+    #dp150-park .dp150-park-back-link {
+      display: inline-block;
+      color: #fff;
+      background: #3AA5B9;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.85em;
+      text-decoration: none;
+      margin: 0 0 20px;
+    }
+    #dp150-park .dp150-park-back-link:hover { background: #2E8598; text-decoration: none; }
+    #dp150-park .dp150-park-nav-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 24px 0 0;
+      padding-top: 20px;
+      border-top: 1px solid #ddd;
+      flex-wrap: wrap;
+    }
+    #dp150-park .dp150-park-nav-link {
+      color: #0F3357;
+      font-weight: 600;
+      font-size: 0.9em;
+      text-decoration: none;
+    }
+    #dp150-park .dp150-park-nav-link:hover { text-decoration: underline; }
+    @media (max-width: 600px) {
+      #dp150-park .dp150-park-nav-bottom { justify-content: center; text-align: center; }
+      #dp150-park .dp150-park-nav-prev, #dp150-park .dp150-park-nav-next { flex: 1 1 100%; }
+    }
+
+    /* Featured photo */
+    #dp150-park .dp150-featured-photo {
+      border-radius: 4px;
+      overflow: hidden;
+      height: 480px;
+      margin: 0 0 32px;
+    }
+    @media (max-width: 700px) {
+      #dp150-park .dp150-featured-photo { height: 300px; }
+    }
+    #dp150-park .dp150-featured-photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Park info card */
+    #dp150-park .dp150-info {
+      background: #0F3357;
+      border-radius: 6px;
+      padding: 16px;
+      margin: 0 0 20px;
+    }
+    #dp150-park .dp150-info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 0 0 12px;
+      color: #F7EFDE;
+      line-height: 1.4;
+    }
+    #dp150-park .dp150-info-row svg {
+      flex: none;
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      color: #3AA5B9;
+    }
+    #dp150-park .dp150-info-row a { color: #F7EFDE; text-decoration: underline; }
+    #dp150-park .dp150-info-btn {
+      display: block;
+      text-align: center;
+      padding: 10px;
+      background: #3AA5B9;
+      border-radius: 4px;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95em;
+      text-decoration: none;
+      margin-top: 4px;
+    }
+    #dp150-park .dp150-info-btn:hover { background: #2E8598; }
+
+    /* Historical images */
+    #dp150-park .dp150-historical-item { margin: 0 0 20px; }
+    #dp150-park .dp150-historical-trigger {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: none;
+      background: none;
+      cursor: zoom-in;
+    }
+    #dp150-park .dp150-historical-trigger img {
+      display: block;
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    /* Lightbox */
+    #dp150-park .dp150-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(15,51,87,0.85);
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+    #dp150-park .dp150-lightbox.dp150-lightbox-open { display: flex; }
+    #dp150-park .dp150-lightbox img {
+      display: block;
+      max-width: 100%;
+      max-height: 85vh;
+      border-radius: 4px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+    }
+    #dp150-park .dp150-lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255,255,255,0.9);
+      color: #0F3357;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #dp150-park .dp150-lightbox-close svg { width: 20px; height: 20px; }
+  </style>
+
+  <a class="dp150-park-back-link" href="/736/Featured-Locations">&larr; Back to Featured Locations</a>
+
+  <div class="dp150-featured-photo">
+    <img src="REPLACE-WITH-MAIN-PHOTO-URL-moore-park.jpg" alt="Moore Park">
+  </div>
+
+  <div class="dp150-park-layout">
+    <div class="dp150-park-body">
+      <h2>A Park Rooted in Community Advocacy</h2>
+      <p>Moore Park, located in Dallas&rsquo; Oak Cliff neighborhood, has a history deeply connected to African American community advocacy, civic engagement, and the struggle for equitable public spaces. Its origins date back to 1938, when the Oak Cliff Civic League successfully petitioned the City of Dallas to establish a new park for the area&rsquo;s Black residents. Originally named Eighth Street Park, the space represented an important victory for a community whose voices were increasingly influencing local politics and civic decision-making.</p>
+      <p>In 1940, the park was rededicated and renamed Moore Park in honor of Will Moore, an early community activist involved with the National Association for the Advancement of Colored People (NAACP). The dedication took place during a Juneteenth celebration that also recognized some of the community&rsquo;s remaining elders who had been born into slavery. From its earliest days, Moore Park served as more than a recreational destination. It became a gathering place where residents could celebrate their heritage, strengthen community connections, and enjoy a shared public space.</p>
+      <h2>Navigating Inequality</h2>
+      <p>Despite the community&rsquo;s achievement in establishing Moore Park, its history also reflects the racial inequalities that shaped Dallas during the Jim Crow era. Shortly after the park opened, a white real estate developer whose subdivision bordered the property petitioned the city to reduce the park&rsquo;s footprint, claiming that its presence negatively affected property sales. The city ultimately removed several acres to create a buffer between the park and the neighboring all-white subdivision.</p>
+      <p>Nevertheless, Moore Park remained an important recreational and cultural destination for Black Dallas residents. It became the largest segregated park in the city and offered opportunities that were otherwise restricted or inaccessible to African American residents. Its amenities included facilities for amateur baseball leagues and a modest golf course for Black golfers.</p>
+      <p>Like other historically designated Black parks, including Griggs Park and Eloise Lundy Park, Moore Park provided an essential gathering space during a period when racial segregation shaped access to public resources. These parks also supported civic organizing, Juneteenth celebrations, community meetings, and voter registration efforts. They offered opportunities for joy, connection, and cultural expression within communities that had long faced exclusion from broader public spaces.</p>
+      <h2>A Cultural and Historical Landmark</h2>
+      <p>Moore Park&rsquo;s significance extends beyond its recreational offerings. Throughout the Jim Crow era, Dallas&rsquo; historically Black parks became important centers of community identity and cultural life.</p>
+      <p>These spaces demonstrate an important dimension of Black history: Despite the discrimination and barriers imposed by segregation, African American communities built vibrant social environments rooted in mutual support, celebration, and belonging. The parks were places where families gathered, neighbors connected, traditions continued, and community pride flourished.</p>
+      <p>The eventual desegregation of Dallas public spaces marked an important milestone, but it did not immediately erase the inequalities and prejudices that had shaped access to recreation and public resources for generations. Moore Park&rsquo;s history remains a reminder of both the progress achieved through grassroots advocacy and the importance of continuing to pursue equitable, welcoming public spaces.</p>
+      <h2>Moore Park Today</h2>
+      <p>Today, Moore Park continues its legacy as a neighborhood recreational destination, providing opportunities for residents of all ages to enjoy outdoor activities, exercise, and spend time together. The park features a variety of amenities designed to support recreation, sports, and community gatherings.</p>
+      <p>Visitors can enjoy a baseball field, soccer field, outdoor basketball court, and tennis court, along with a playground, pavilion, picnic tables, parking, and walking trails. These facilities make Moore Park a versatile destination for individual recreation, organized sports, family outings, and neighborhood gatherings.</p>
+      <p>More than eight decades after its founding, Moore Park remains an important part of Oak Cliff&rsquo;s community landscape. Its history reflects the determination of residents who advocated for public resources, the resilience of a community that created spaces for connection despite systemic barriers, and the enduring importance of accessible parks. As Moore Park continues serving Dallas residents, it preserves a meaningful connection to the people and grassroots efforts that made its existence possible.</p>
+    </div>
+
+    <div class="dp150-park-sidebar">
+      <div class="dp150-info">
+        <p class="dp150-info-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=1900%20East%20Eighth%20St%2C%20Dallas%2C%20TX%2075203" target="_blank" rel="noopener">1900 East Eighth St., Dallas, TX 75203</a>
+        </p>
+        <p class="dp150-info-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+          <a href="tel:2146704100">(214) 670-4100</a>
+        </p>
+        <a class="dp150-info-btn" href="REPLACE-WITH-DALLASPARKS-PARK-PAGE-URL">View Park Page</a>
+      </div>
+
+      <div class="dp150-historical-item">
+        <button type="button" class="dp150-historical-trigger" aria-label="View larger image">
+          <img src="REPLACE-WITH-HISTORICAL-IMAGE-URL-moore-park-1.jpg" alt="Historical photo of Moore Park">
+        </button>
+      </div>
+      <div class="dp150-historical-item">
+        <button type="button" class="dp150-historical-trigger" aria-label="View larger image">
+          <img src="REPLACE-WITH-HISTORICAL-IMAGE-URL-moore-park-2.jpg" alt="Historical photo of Moore Park">
+        </button>
+      </div>
+      <div class="dp150-historical-item">
+        <button type="button" class="dp150-historical-trigger" aria-label="View larger image">
+          <img src="REPLACE-WITH-HISTORICAL-IMAGE-URL-moore-park-3.jpg" alt="Historical photo of Moore Park">
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="dp150-park-nav-bottom" aria-label="Park page navigation">
+    <a class="dp150-park-nav-link dp150-park-nav-prev" href="/759/Miller-Family-Park">&larr; Miller Family Park</a>
+    <a class="dp150-park-nav-link dp150-park-nav-next" href="/748/Pike-Park">Pike Park &rarr;</a>
+  </nav>
+
+  <div class="dp150-lightbox" id="dp150-lightbox" role="dialog" aria-modal="true" aria-label="Enlarged photo">
+    <button type="button" class="dp150-lightbox-close" id="dp150-lightbox-close" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+    <img id="dp150-lightbox-img" src="" alt="">
+  </div>
+
+  <script>
+    (function () {
+      // Historical image lightbox
+      var lightbox = document.getElementById("dp150-lightbox");
+      var lightboxImg = document.getElementById("dp150-lightbox-img");
+      var lightboxClose = document.getElementById("dp150-lightbox-close");
+      var lastTrigger = null;
+
+      function openLightbox(trigger) {
+        var img = trigger.querySelector("img");
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lastTrigger = trigger;
+        lightbox.classList.add("dp150-lightbox-open");
+        lightboxClose.focus();
+        document.addEventListener("keydown", onLightboxKeydown);
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove("dp150-lightbox-open");
+        lightboxImg.src = "";
+        document.removeEventListener("keydown", onLightboxKeydown);
+        if (lastTrigger) { lastTrigger.focus(); }
+      }
+
+      function onLightboxKeydown(e) {
+        if (e.key === "Escape") { closeLightbox(); }
+      }
+
+      document.querySelectorAll("#dp150-park .dp150-historical-trigger").forEach(function (trigger) {
+        trigger.addEventListener("click", function () { openLightbox(trigger); });
+      });
+      lightboxClose.addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", function (e) {
+        if (e.target === lightbox) { closeLightbox(); }
+      });
+    })();
+  </script>
+</div>
